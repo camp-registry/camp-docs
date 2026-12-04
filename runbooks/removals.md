@@ -68,6 +68,18 @@ records carrying the same component:
   lines and use judgment: a copy-farm account poised to inherit a
   freed name is worth escalating before it happens.
 
+**Shared source (renamed repository):** when another listed entry has
+the same source, the tool refuses and names it. This happens after a
+repository rename that the old component's entry followed (camp-index#917:
+local_profilefield_repeatable and local_dictionaries). A marker under the
+shared repository would stop discovery re-evaluating the live listing's
+repository, so key it by the old repository path instead:
+
+    camp opt-out . <component> --reason "camp-index#<issue>" --marker-key OWNER/OLDNAME
+
+The marker is inert for discovery (searches return the current name) but
+keeps the removal on removed.html and in name lookups (camp-tools#87).
+
 Then:
 
 5. **Timing rule:** never push a ledger-touching commit while a
