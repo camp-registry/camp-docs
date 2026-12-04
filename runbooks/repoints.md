@@ -85,7 +85,13 @@ the picture does.
 
    This re-fetches metrics from the new source and keeps the recorded
    repository id current. Standing rule since camp-tools#9: run it
-   after every repoint merge, no exceptions.
+   after every repoint merge, no exceptions. On a tier 0 entry whose
+   new source has a different owner, it also sets `maintainers` to
+   that owner and `summary` to the new repository's description (or
+   its README's first paragraph; the old summary stays if neither
+   gives one), as discovery would have recorded them (camp-tools#85).
+   Check both in the diff before committing. Bitbucket sources have
+   no schema handle, so their maintainers are left as they were.
 3. For claimed entries whose repoint arrived by maintainer PR:
    `camp fill-repo-ids . <component>` re-resolves the OIDC identity
    anchor against the new source (the overwrite case is exactly what
