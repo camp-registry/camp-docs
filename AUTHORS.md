@@ -123,6 +123,8 @@ claimed automatically on the next sweep. The watch only ever updates
 entries your manifest claimed; removing an entry from your claim (or
 un-claiming) always involves a human, so file an issue for that.
 
+## Step 2 — One-time repository setup (~5 minutes)
+
 Nothing in this step requires a local toolchain: everything the
 pipeline runs happens on your host's CI servers, so your own operating
 system (Windows included) never matters. Local Python is an optional
@@ -133,7 +135,9 @@ guard: no fork, no access token, no secrets.
 
 - *By hand (no tools needed):* copy the
   [annotated example](https://github.com/camp-registry/camp-docs/blob/main/examples/listing.yml)
-  into `.camp/listing.yml` and edit the obvious fields.
+  into `.camp/listing.yml` and edit the obvious fields. This file is
+  the only one the release check requires; `.gitattributes`
+  export-ignore rules (below) are optional.
 - *With the camp tool* (any OS with Python; `pip` is Python's
   installer, not a Linux thing):
   `pip install "git+https://github.com/camp-registry/camp-tools"`,
