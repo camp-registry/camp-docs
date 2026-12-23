@@ -21,6 +21,10 @@ the lead, usually because a precedent was expensive to establish.
   claim and its publishing credential.
 - **release-train.md** — how a camp-tools change reaches production:
   tags, pins, packaging checks, publish, release notes.
+- **advisories.md**: publishing a security advisory or the withdrawal of
+  a release, for a plugin the registry lists or one it does not: what
+  must be verified first, the commands, and what to check once it is
+  live.
 - **checks-store.md** — where the per-release code-check summaries live,
   the scheduled refresh that keeps them current, and how a checker bump
   drains without recomputing the archive inside a publish.

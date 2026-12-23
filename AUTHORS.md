@@ -427,10 +427,12 @@ Utility listings (the tools under `/utility/`) are curated by the registry until
   needs no permission and no ceremony — camp imposes no exclusivity
   (RFC §3).
 - **Withdrawing a version:** nothing is ever deleted — that's the trust
-  model — but any version can be made uninstallable: publish an advisory
-  with `revoke: true` naming the affected versions (RFC §5.3). Revoked
-  versions drop out of the Composer metadata and the artifact tree, and
-  show struck through on your page with the advisory as the public
+  model — but any version can be made uninstallable: ask the registry to
+  withdraw it. The registry publishes an advisory of kind `withdrawal`
+  naming the affected versions (RFC §5.3). On the registry's site it is
+  shown as a withdrawal and not as a vulnerability. Withdrawn versions
+  drop out of the Composer metadata and the artifact tree, and show
+  struck through on your page with the advisory as the public
   reason. A withdrawn version name is retired for good: revocation
   follows the version name, so ship the replacement as a new version
   rather than republishing the old one. The reason doesn't have to be a security hole (a data-loss bug
