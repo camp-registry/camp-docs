@@ -313,7 +313,9 @@ Three rules worth internalizing:
   repeat the build. The install runs on PHP 8.3, the version on the
   machines that build. A library that needs a newer PHP, or a PHP
   extension those machines do not have, stops the build with Composer's
-  own message. Without the key nothing changes, and a committed
+  own message. The GitLab release template runs in the `python:3.12`
+  image, which has no PHP: there the build stops and says so until your
+  job installs PHP. Without the key nothing changes, and a committed
   `vendor/` stays fine (camp-tools#93, DESIGN.md D31).
 
 ## Badges
