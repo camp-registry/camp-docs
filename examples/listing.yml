@@ -24,3 +24,10 @@ screenshots:
 links:
   docs: https://github.com/davidpesce/moodle-mod_cmi5launch#readme
   issues: https://github.com/davidpesce/moodle-mod_cmi5launch/issues
+
+# Only for a plugin that needs Composer libraries at runtime and keeps
+# vendor/ out of the tag (for example to publish the same tag to Packagist):
+# the registry installs the libraries from the tag's composer.lock when it
+# builds the release ZIP. Leave it out when the tag is the complete plugin.
+# See AUTHORS.md, "Composer libraries".
+# build: composer

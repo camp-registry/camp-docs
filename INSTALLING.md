@@ -1,6 +1,6 @@
 # Installing plugins from camp
 
-For site administrators. Three ways to install a plugin listed on camp, in order of how much they automate: Composer, the tool_camp client plugin, or a ZIP download. Whichever you use, the package is the same source-verified artifact: rebuilt from the maintainer's tagged source, byte-compared, and recorded with its SHA-256 in the public index.
+For site administrators. Three ways to install a plugin listed on camp, in order of how much they automate: Composer, the tool_camp client plugin, or a ZIP download. Whichever you use, the package is the same source-verified artifact: rebuilt from the maintainer's tagged source, byte-compared, and recorded with its SHA-256 in the public index. Where a maintainer asks for it, the artifact also carries the Composer libraries the tag's lock file pins, installed by the registry and each checked against its public repository; the plugin page says so in the verification ledger.
 
 Only source-verified releases (Tier 2 and above) are installable. Discovered and claimed listings without a verified release show where the source lives, and nothing more.
 

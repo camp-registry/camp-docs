@@ -297,6 +297,24 @@ Three rules worth internalizing:
   committed (archives exclude their contents); commit the files
   themselves. Anything your plugin needs that isn't in the tag isn't in
   the artifact.
+- **Composer libraries: the one thing the registry can build for you.**
+  If your plugin needs Composer libraries at runtime and you publish the
+  same tag to Packagist, the tag should not carry `vendor/`. Commit
+  `composer.json` and `composer.lock`, leave `vendor/` out, and add
+  `build: composer` to `.camp/listing.yml`. The registry then runs the
+  locked install itself and adds `vendor/` to the ZIP: `composer install
+  --no-dev` from your lock file, with no dependency resolution, scripts
+  and plugins disabled, at one pinned Composer version. Every locked
+  runtime package must be a `library` from a public github.com repository
+  at a full commit SHA. Moodle itself and `moodle/composer-installer` are
+  never bundled. Each library is compared with its repository at the
+  locked commit before the ZIP is accepted. The artifact is then your
+  tagged source plus the libraries your lock file pins, and anyone can
+  repeat the build. The install runs on PHP 8.3, the version on the
+  machines that build. A library that needs a newer PHP, or a PHP
+  extension those machines do not have, stops the build with Composer's
+  own message. Without the key nothing changes, and a committed
+  `vendor/` stays fine (camp-tools#93, DESIGN.md D31).
 
 ## Badges
 
