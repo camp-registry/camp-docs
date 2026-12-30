@@ -104,8 +104,23 @@ overrides:                      # optional, per-component exceptions
     labels: [external-account, paid-service]
   format_other:                 # an extra maintainer on one plugin
     maintainers: [{github: your-account}, {github: co-maintainer}]
+  tool_archived:                # a different security contact on one plugin
+    security-contact: security@example.org
 exclude: [local_notours]        # optional, components not to claim
 ```
+
+To send each plugin's security reports to its own repository, use the
+`{source}` placeholder, which stands for that plugin's source URL:
+
+```yaml
+security-contact: "{source}/security/advisories/new"
+```
+
+Keep the quotes; YAML needs them. The form only works where private
+vulnerability reporting is enabled, so turn it on for all your
+repositories first (GitHub: organization Settings, Code security).
+GitHub does not offer it on archived repositories: give those plugins
+another `security-contact` under `overrides`.
 
 Then file an **Organization claim request** issue on camp-index. The
 registry runs a sweep that claims every listed entry whose source
